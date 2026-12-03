@@ -4,8 +4,8 @@ Windows 桌面宠物：18 种犬种、Live2D 骨骼动画 + SVG 回退、Rust �
 
 ## 下载
 
-- 安装包：[`dist/KeyDog Setup 2.4.0.exe`](dist/KeyDog%20Setup%202.4.0.exe)（约 79 MB，Windows x64）
-- SHA-256：`69197f653b3a9b779feded0ab121919ca6cc60b7343e825434a3e97f62a2b609`
+- 安装包：[`dist/KeyDog Setup 2.4.1.exe`](dist/KeyDog%20Setup%202.4.1.exe)（约 79 MB，Windows x64）
+- SHA-256：`141f61b8d1a8da3f6189b98137b67b69194f69ddcca4022dbae59fcf7ab943d0`
 
 > 安装包为自签名，首次运行可能出现 SmartScreen 提示。这是正常现象，需受信代码签名证书才能消除。
 
@@ -33,7 +33,7 @@ npm start           # 开发模式（需设置 ELECTRON_RUN_AS_NODE 为空）
 npm run verify              # 回归检查（168 项）
 npm run models              # 从 renderer/breed/*.svg 生成 18 犬种 Live2D 模型（可选）
 npm run models:pack         # 重新生成 renderer/models.bundle.js（可选）
-npm run dist                # 生成 dist/KeyDog Setup 2.4.0.exe
+npm run dist                # 生成 dist/KeyDog Setup 2.4.1.exe
 ```
 
 > `npm run models` 依赖外部工具 Mochi-Maker 与 svg-raster：用环境变量 `MOCHI_MAKER_PATH` /

@@ -1,6 +1,6 @@
 {
   "name": "keydog",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "KeyDog - Live2D 骨骼桌宠 + Rust 低延迟输入，18 犬种，打字跟按、鼠标跟随、多犬养成",
   "author": "KeyDog",
   "main": "main.js",
