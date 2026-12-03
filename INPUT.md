@@ -12,7 +12,7 @@
 命令（在 `native/keydog-input` 下执行）：
 
 ```bash
-CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="D:/WorkBuddy/2026-11-29-10-23-44/.tools/mingw64/mingw64/bin/gcc.exe" \
+CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="/path/to/mingw64/bin/gcc.exe" \
   "$HOME/.cargo/bin/cargo.exe" build --release --target x86_64-pc-windows-gnu --offline
 ```
 
@@ -60,7 +60,7 @@ Windows 在回调超时后会**静默摘掉**低级钩子：进程还活着、st
   （原生自愈成功时主进程会看到事件恢复，不会重启）。
 
 ```bash
-CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="D:/WorkBuddy/2026-11-29-10-23-44/.tools/mingw64/mingw64/bin/gcc.exe" \
+CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="/path/to/mingw64/bin/gcc.exe" \
   cargo build --release --target x86_64-pc-windows-gnu --offline --manifest-path native/keydog-input/Cargo.toml
 cp native/keydog-input/target/x86_64-pc-windows-gnu/release/keydog-input.exe bin/
 ```

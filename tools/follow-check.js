@@ -6,7 +6,8 @@ const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BREED = process.argv[2] || 'shiba';
-const reqRaster = require('D:/WorkBuddy/2026-11-29-10-23-44/.tools/svg-raster/node_modules/sharp');
+const { resolveExternal } = require('./external-deps.cjs');
+const reqRaster = require(path.join(resolveExternal('svg-raster', 'SVG_RASTER_PATH'), 'node_modules', 'sharp'));
 
 app.whenReady().then(async () => {
   const win = new BrowserWindow({

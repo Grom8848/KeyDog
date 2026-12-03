@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // KeyDog → 真正的 Live2D Cubism .moc3 资产构建脚本
 // 用法: node tools/build-models.mjs [--only shiba,husky] [--keep-work]
-// 依赖: Mochi Maker CLI (D:/WorkBuddy/.../.tools/Mochi-Maker) 与
-//       svg-raster (sharp + linkedom, D:/WorkBuddy/.../.tools/svg-raster)
+// 依赖: Mochi Maker CLI 与 svg-raster (sharp + linkedom)。
+// 用环境变量 MOCHI_MAKER_PATH / SVG_RASTER_PATH 指定目录，或放在仓库同级 .tools/ 下。
 'use strict';
 
 import fs from 'node:fs';
@@ -14,11 +14,12 @@ import { spawnSync } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODELS = path.join(ROOT, 'models');
 const TOOLS = path.join(ROOT, 'tools');
-const MOCHI = 'D:/WorkBuddy/2026-11-29-10-23-44/.tools/Mochi-Maker';
-const CLI = path.join(MOCHI, 'packages/cli/dist/main.js');
-const SVG_RASTER = 'D:/WorkBuddy/2026-11-29-10-23-44/.tools/svg-raster';
-
 const reqRoot = createRequire(path.join(ROOT, 'package.json'));
+const { resolveExternal } = reqRoot('./tools/external-deps.cjs');
+const MOCHI = resolveExternal('Mochi-Maker', 'MOCHI_MAKER_PATH');
+const CLI = path.join(MOCHI, 'packages/cli/dist/main.js');
+const SVG_RASTER = resolveExternal('svg-raster', 'SVG_RASTER_PATH');
+
 const reqRaster = createRequire(path.join(SVG_RASTER, 'package.json'));
 const reqMochi = createRequire(path.join(MOCHI, 'package.json'));
 const sharp = reqRaster('sharp');

@@ -30,7 +30,8 @@ app.whenReady().then(async () => {
 
   // 用真实截图比对：WebGL canvas 直接 readPixels 在未开 preserveDrawingBuffer 时不可靠，
   // 会在帧之间读到随机内容，导致「每个参数都变了几千像素」的假阳性。
-  const reqRaster = require('D:/WorkBuddy/2026-11-29-10-23-44/.tools/svg-raster/node_modules/sharp');
+  const { resolveExternal } = require('./external-deps.cjs');
+  const reqRaster = require(path.join(resolveExternal('svg-raster', 'SVG_RASTER_PATH'), 'node_modules', 'sharp'));
   const grab = async () => reqRaster(await win.capturePage().then((i) => i.toPNG())).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
   const base = await grab();

@@ -5,7 +5,8 @@ const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SPEC = require(path.join(ROOT, 'shared', 'spec.js'));
-const reqRaster = require('D:/WorkBuddy/2026-11-29-10-23-44/.tools/svg-raster/node_modules/sharp');
+const { resolveExternal } = require('./external-deps.cjs');
+const reqRaster = require(path.join(resolveExternal('svg-raster', 'SVG_RASTER_PATH'), 'node_modules', 'sharp'));
 const BREEDS = Object.keys(SPEC.BREEDS);
 
 app.whenReady().then(async () => {

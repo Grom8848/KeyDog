@@ -36,6 +36,10 @@ npm run models:pack         # 重新生成 renderer/models.bundle.js（可选）
 npm run dist                # 生成 dist/KeyDog Setup 2.4.0.exe
 ```
 
+> `npm run models` 依赖外部工具 Mochi-Maker 与 svg-raster：用环境变量 `MOCHI_MAKER_PATH` /
+> `SVG_RASTER_PATH` 指向其目录，或放在仓库同级的 `.tools/` 下。仓库已内置生成好的 `.moc3` 模型，
+> 不重建可跳过。Rust 输入 exe 重新编译需要 MinGW-w64，见 `INPUT.md`。
+
 Rust 输入模块的源码在 `native/keydog-input/`，已编译好的 `bin/keydog-input.exe` 随仓库提供；重新编译需要 MinGW-w64 链接器，详见 `INPUT.md`。Live2D 模型构建与参数映射详见 `LIVE2D.md`，版本变更记录见 `docs/`。
 
 ## 许可证
