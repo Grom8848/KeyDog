@@ -1,0 +1,11 @@
+node_modules/
+build/
+target/
+.work/
+_bak/
+test-data-base/
+*.log
+dist/*
+!dist/KeyDog Setup 2.4.0.exe
+!dist/KeyDog Setup 2.4.0.exe.blockmap
+.DS_Store

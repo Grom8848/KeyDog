@@ -1,0 +1,408 @@
+{
+  "format": "mochi-maker-export",
+  "version": 1,
+  "producer": "@mochi-maker/export 0.1.0 with mochi2d 0.24.1",
+  "mocVersion": 5,
+  "versionReason": "auto: the project's minimum version 5",
+  "files": [
+    {
+      "path": "shepherd.1024/texture_00.png",
+      "bytes": 179352,
+      "sha256": "f8420cb8a25a1552f611ec8b7eb237bb38c5520f6d8bfe499181e717bc021c50"
+    },
+    {
+      "path": "shepherd.cdi3.json",
+      "bytes": 2118,
+      "sha256": "aaeaea8d3925eddafe0860b7f179618617c8e10a43e0107fba0924d64ea31f2d"
+    },
+    {
+      "path": "shepherd.moc3",
+      "bytes": 70784,
+      "sha256": "d2b9afec251f588f5044e317b7437241518044255e46bd56d30e5e178f2b0b94"
+    },
+    {
+      "path": "shepherd.model3.json",
+      "bytes": 450,
+      "sha256": "f0e79a86585f7de5737326444fe859c6597368c624933cfd5018d09cd84489f3"
+    }
+  ],
+  "ids": {
+    "parameters": {
+      "param_0052": "ParamAngleX",
+      "param_0053": "ParamAngleY",
+      "param_0054": "ParamAngleZ",
+      "param_0055": "ParamBodyAngleZ",
+      "param_0056": "ParamEarL",
+      "param_0057": "ParamEarR",
+      "param_0058": "ParamTail",
+      "param_0059": "ParamEyeLOpen",
+      "param_0060": "ParamEyeROpen",
+      "param_0061": "ParamBlink",
+      "param_0062": "ParamMouthOpenY",
+      "param_0063": "ParamPawL",
+      "param_0064": "ParamPawR",
+      "param_0065": "ParamEyeBallX",
+      "param_0066": "ParamEyeBallY",
+      "param_0067": "ParamBrowLAngle",
+      "param_0068": "ParamBrowRAngle",
+      "param_0069": "ParamLegL",
+      "param_0070": "ParamLegR",
+      "param_0071": "ParamLegFL",
+      "param_0072": "ParamLegFR",
+      "param_0073": "ParamTongue"
+    },
+    "parts": {
+      "part_0001": "Part_layers"
+    },
+    "deformers": {
+      "rot_0074": "Rotation_Body",
+      "warp_0075": "Warp_Head",
+      "rot_0076": "Rotation_Head",
+      "rot_0077": "Rotation_Tail",
+      "rot_0078": "Rotation_EarL",
+      "rot_0079": "Rotation_EarR",
+      "rot_0080": "Rotation_HipL",
+      "rot_0081": "Rotation_HipR",
+      "rot_0082": "Rotation_ArmL",
+      "rot_0083": "Rotation_ArmR"
+    },
+    "artMeshes": {
+      "mesh_0003": "ArtMesh_Shadow",
+      "mesh_0005": "ArtMesh_ArmLBack",
+      "mesh_0007": "ArtMesh_ArmRBack",
+      "mesh_0009": "ArtMesh_Tail",
+      "mesh_0011": "ArtMesh_Body",
+      "mesh_0013": "ArtMesh_HipL",
+      "mesh_0015": "ArtMesh_HipR",
+      "mesh_0017": "ArtMesh_Collar",
+      "mesh_0019": "ArtMesh_CheekL",
+      "mesh_0021": "ArtMesh_CheekR",
+      "mesh_0023": "ArtMesh_EarLBack",
+      "mesh_0025": "ArtMesh_EarRBack",
+      "mesh_0027": "ArtMesh_Head",
+      "mesh_0029": "ArtMesh_BrowL",
+      "mesh_0031": "ArtMesh_BrowR",
+      "mesh_0033": "ArtMesh_Muzzle",
+      "mesh_0035": "ArtMesh_Tongue",
+      "mesh_0037": "ArtMesh_EyeL",
+      "mesh_0039": "ArtMesh_IrisL",
+      "mesh_0041": "ArtMesh_EyeR",
+      "mesh_0043": "ArtMesh_IrisR",
+      "mesh_0045": "ArtMesh_ArmLFront",
+      "mesh_0047": "ArtMesh_ArmRFront",
+      "mesh_0049": "ArtMesh_PawL",
+      "mesh_0051": "ArtMesh_PawR"
+    },
+    "glues": {}
+  },
+  "counts": {
+    "parameters": 22,
+    "parts": 1,
+    "warpDeformers": 1,
+    "rotationDeformers": 9,
+    "artMeshes": 25,
+    "glues": 0,
+    "vertices": 1788,
+    "triangles": 2654,
+    "parameterBindings": 22,
+    "bands": 20,
+    "drawOrderGroups": 1,
+    "expressions": 0,
+    "motions": 0,
+    "physicsSettings": 0,
+    "motionSyncSettings": 0,
+    "sounds": 0
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "shepherd.1024/texture_00.png",
+        "width": 1024,
+        "height": 512
+      }
+    ],
+    "regions": [
+      {
+        "layer": "layer_0026",
+        "page": 0,
+        "x": 0,
+        "y": 0,
+        "width": 294,
+        "height": 250,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "Head"
+      },
+      {
+        "layer": "layer_0010",
+        "page": 0,
+        "x": 294,
+        "y": 0,
+        "width": 358,
+        "height": 235,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "Body"
+      },
+      {
+        "layer": "layer_0008",
+        "page": 0,
+        "x": 652,
+        "y": 0,
+        "width": 139,
+        "height": 227,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "Tail"
+      },
+      {
+        "layer": "layer_0022",
+        "page": 0,
+        "x": 791,
+        "y": 0,
+        "width": 157,
+        "height": 143,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "EarLBack"
+      },
+      {
+        "layer": "layer_0004",
+        "page": 0,
+        "x": 948,
+        "y": 0,
+        "width": 73,
+        "height": 110,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "ArmLBack"
+      },
+      {
+        "layer": "layer_0006",
+        "page": 0,
+        "x": 948,
+        "y": 110,
+        "width": 73,
+        "height": 110,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "ArmRBack"
+      },
+      {
+        "layer": "layer_0024",
+        "page": 0,
+        "x": 791,
+        "y": 143,
+        "width": 157,
+        "height": 143,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "EarRBack"
+      },
+      {
+        "layer": "layer_0018",
+        "page": 0,
+        "x": 948,
+        "y": 220,
+        "width": 72,
+        "height": 81,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "CheekL"
+      },
+      {
+        "layer": "layer_0014",
+        "page": 0,
+        "x": 700,
+        "y": 227,
+        "width": 90,
+        "height": 99,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "HipR"
+      },
+      {
+        "layer": "layer_0016",
+        "page": 0,
+        "x": 294,
+        "y": 235,
+        "width": 218,
+        "height": 118,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "Collar"
+      },
+      {
+        "layer": "layer_0032",
+        "page": 0,
+        "x": 512,
+        "y": 235,
+        "width": 188,
+        "height": 104,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "Muzzle"
+      },
+      {
+        "layer": "layer_0012",
+        "page": 0,
+        "x": 0,
+        "y": 250,
+        "width": 87,
+        "height": 99,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "HipL"
+      },
+      {
+        "layer": "layer_0020",
+        "page": 0,
+        "x": 87,
+        "y": 250,
+        "width": 72,
+        "height": 81,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "CheekR"
+      },
+      {
+        "layer": "layer_0048",
+        "page": 0,
+        "x": 159,
+        "y": 250,
+        "width": 76,
+        "height": 70,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "PawL"
+      },
+      {
+        "layer": "layer_0050",
+        "page": 0,
+        "x": 159,
+        "y": 320,
+        "width": 76,
+        "height": 70,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "PawR"
+      },
+      {
+        "layer": "layer_0002",
+        "page": 0,
+        "x": 700,
+        "y": 326,
+        "width": 316,
+        "height": 72,
+        "layerX": 11,
+        "layerY": -7,
+        "name": "Shadow"
+      },
+      {
+        "layer": "layer_0040",
+        "page": 0,
+        "x": 87,
+        "y": 331,
+        "width": 68,
+        "height": 69,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "EyeR"
+      },
+      {
+        "layer": "layer_0036",
+        "page": 0,
+        "x": 512,
+        "y": 339,
+        "width": 68,
+        "height": 68,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "EyeL"
+      },
+      {
+        "layer": "layer_0044",
+        "page": 0,
+        "x": 580,
+        "y": 339,
+        "width": 76,
+        "height": 64,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "ArmLFront"
+      },
+      {
+        "layer": "layer_0038",
+        "page": 0,
+        "x": 656,
+        "y": 339,
+        "width": 38,
+        "height": 45,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "IrisL"
+      },
+      {
+        "layer": "layer_0046",
+        "page": 0,
+        "x": 0,
+        "y": 349,
+        "width": 76,
+        "height": 64,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "ArmRFront"
+      },
+      {
+        "layer": "layer_0034",
+        "page": 0,
+        "x": 235,
+        "y": 353,
+        "width": 64,
+        "height": 51,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "Tongue"
+      },
+      {
+        "layer": "layer_0042",
+        "page": 0,
+        "x": 299,
+        "y": 353,
+        "width": 38,
+        "height": 45,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "IrisR"
+      },
+      {
+        "layer": "layer_0028",
+        "page": 0,
+        "x": 337,
+        "y": 353,
+        "width": 68,
+        "height": 26,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "BrowL"
+      },
+      {
+        "layer": "layer_0030",
+        "page": 0,
+        "x": 405,
+        "y": 353,
+        "width": 68,
+        "height": 26,
+        "layerX": -7,
+        "layerY": -7,
+        "name": "BrowR"
+      }
+    ]
+  },
+  "loadCheck": {
+    "drawables": 25,
+    "visibleAtDefault": 24,
+    "warnings": []
+  },
+  "problems": []
+}

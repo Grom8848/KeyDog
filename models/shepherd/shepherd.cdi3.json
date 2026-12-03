@@ -1,0 +1,122 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleX",
+      "GroupId": "",
+      "Name": "ParamAngleX"
+    },
+    {
+      "Id": "ParamAngleY",
+      "GroupId": "",
+      "Name": "ParamAngleY"
+    },
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "",
+      "Name": "ParamAngleZ"
+    },
+    {
+      "Id": "ParamBodyAngleZ",
+      "GroupId": "",
+      "Name": "ParamBodyAngleZ"
+    },
+    {
+      "Id": "ParamEarL",
+      "GroupId": "",
+      "Name": "ParamEarL"
+    },
+    {
+      "Id": "ParamEarR",
+      "GroupId": "",
+      "Name": "ParamEarR"
+    },
+    {
+      "Id": "ParamTail",
+      "GroupId": "",
+      "Name": "ParamTail"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "",
+      "Name": "ParamEyeLOpen"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "",
+      "Name": "ParamEyeROpen"
+    },
+    {
+      "Id": "ParamBlink",
+      "GroupId": "",
+      "Name": "ParamBlink"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "",
+      "Name": "ParamMouthOpenY"
+    },
+    {
+      "Id": "ParamPawL",
+      "GroupId": "",
+      "Name": "ParamPawL"
+    },
+    {
+      "Id": "ParamPawR",
+      "GroupId": "",
+      "Name": "ParamPawR"
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "GroupId": "",
+      "Name": "ParamEyeBallX"
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "GroupId": "",
+      "Name": "ParamEyeBallY"
+    },
+    {
+      "Id": "ParamBrowLAngle",
+      "GroupId": "",
+      "Name": "ParamBrowLAngle"
+    },
+    {
+      "Id": "ParamBrowRAngle",
+      "GroupId": "",
+      "Name": "ParamBrowRAngle"
+    },
+    {
+      "Id": "ParamLegL",
+      "GroupId": "",
+      "Name": "ParamLegL"
+    },
+    {
+      "Id": "ParamLegR",
+      "GroupId": "",
+      "Name": "ParamLegR"
+    },
+    {
+      "Id": "ParamLegFL",
+      "GroupId": "",
+      "Name": "ParamLegFL"
+    },
+    {
+      "Id": "ParamLegFR",
+      "GroupId": "",
+      "Name": "ParamLegFR"
+    },
+    {
+      "Id": "ParamTongue",
+      "GroupId": "",
+      "Name": "ParamTongue"
+    }
+  ],
+  "ParameterGroups": [],
+  "Parts": [
+    {
+      "Id": "Part_layers",
+      "Name": "layers"
+    }
+  ]
+}

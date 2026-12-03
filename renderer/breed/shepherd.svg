@@ -1,0 +1,289 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" class="dog-svg"
+  data-tail="long" data-ears="point" data-size="1.18" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="kshepherdcoat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98c5b"/><stop offset=".55" stop-color="#a86f32"/><stop offset="1" stop-color="#97642d"/>
+    </linearGradient>
+    <linearGradient id="kshepherdear" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#9a662e"/><stop offset="1" stop-color="#b68653"/>
+    </linearGradient>
+    <linearGradient id="kshepherdtail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#91602b"/><stop offset="1" stop-color="#c0976b"/>
+    </linearGradient>
+    <radialGradient id="kshepherdbelly" cx="50%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fbf4e9"/><stop offset="1" stop-color="#f8ecda"/>
+    </radialGradient>
+    <radialGradient id="kshepherdshadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2a1c10" stop-opacity=".26"/><stop offset="1" stop-color="#2a1c10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kshepherdsheen" cx="38%" cy="26%" r="48%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kshepherdiris" cx="34%" cy="26%" r="76%">
+      <stop offset="0" stop-color="#a09991"/><stop offset=".55" stop-color="#3a2a1a"/><stop offset="1" stop-color="#261b0f"/>
+    </radialGradient>
+    <linearGradient id="kshepherddepth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#865928" stop-opacity=".5"/>
+      <stop offset=".35" stop-color="#a86f32" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#bd9263" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#7b5125" stop-opacity=".38"/>
+    </linearGradient>
+    <clipPath id="kshepherdbodyClip"><path d="M46,236 C42,194 64,150 120,146 C176,150 198,194 194,236 Z"/></clipPath>
+    <clipPath id="kshepherdheadClip"><path d="M60.839999999999996,94 C60.839999999999996,58 87.36,38 120,38 C152.64,38 179.16,58 179.16,94 C179.16,126 152,146 120,146 C88,146 60.839999999999996,126 60.839999999999996,94 Z"/></clipPath>
+    
+  </defs>
+
+  <g class="rig">
+    <ellipse cx="120" cy="236" rx="80" ry="11" fill="url(#kshepherdshadow)"/>
+    <!-- 远端前腿：压在身体后面，奔跑时和近端前腿交替，形成四足层次 -->
+    <g class="leg leg-fl" data-part="armL"><path d="M100,196 Q92,216 98,232 Q110,238 120,231 L116,198 Z" fill="#8e5e2a" stroke="#5c3e1d" stroke-width="1.8"/>
+      <ellipse cx="108" cy="233" rx="13" ry="7" fill="#94622c" stroke="#5c3e1d" stroke-width="1.5"/></g>
+    <g class="leg leg-fr" data-part="armR"><path d="M140,196 Q148,216 142,232 Q130,238 120,231 L124,198 Z" fill="#8c5c2a" stroke="#5c3e1d" stroke-width="1.8"/>
+      <ellipse cx="132" cy="233" rx="13" ry="7" fill="#91602b" stroke="#5c3e1d" stroke-width="1.5"/></g>
+    <g transform="translate(0 -5)"><g class="tail-g" data-part="tail"><path d="M190,204 C226,198 238,172 231,144 C228,130 219,124 211,123"
+        fill="none" stroke="url(#kshepherdtail)" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"/>
+        <path d="M196,196 C222,190 230,168 226,148" fill="none" stroke="#c29a70" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+        <path d="M231,144 q7,-3 10,-9 M226,132 q4,-6 5,-11 M219,124 q-1,-6 1,-10" fill="none" stroke="#c6a17a" stroke-width="2.2" opacity=".4" stroke-linecap="round"/></g></g>
+
+    <g class="body-g">
+      <g transform="translate(120 236) scale(1.060 1.080) translate(-120 -236)">
+        <path d="M46,236 C42,194 64,150 120,146 C176,150 198,194 194,236 Z" data-part="body" fill="url(#kshepherdcoat)" stroke="#5c3e1d" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M46,236 C42,194 64,150 120,146 C176,150 198,194 194,236 Z" fill="url(#kshepherddepth)" opacity=".8"/>
+        <path d="M58,190 C56,166 74,150 98,148" fill="none" stroke="#d8bea3" stroke-width="2.6" opacity=".18" stroke-linecap="round"/>
+        <ellipse cx="120" cy="208" rx="48" ry="33" data-part="chest" fill="url(#kshepherdbelly)" opacity=".97"/>
+        <g fill="none" stroke="#805526" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62,164 C78,150 96,148 112,156" stroke-width="5" opacity=".13"/>
+      <path d="M128,156 C150,148 174,154 188,170" stroke-width="5" opacity=".11"/>
+      <path d="M78,182 C88,172 98,176 102,190" stroke-width="2.2" opacity=".2"/>
+      <path d="M162,182 C152,172 142,176 138,190" stroke-width="2.2" opacity=".17"/>
+      <path d="M104,222 Q120,214 136,222" stroke-width="2" opacity=".14"/>
+      <path d="M120,150 L120,222" stroke-width="1.4" opacity=".07"/>
+    </g>
+    <path d="M58,168 C74,146 96,144 118,151" fill="none" stroke="#c9a680" stroke-width="7" opacity=".14" stroke-linecap="round"/>
+        <path d="M76,168 Q120,148 164,168 Q180,192 168,218 Q120,230 72,218 Q60,192 76,168 Z"
+          fill="#503518" opacity=".9"/>
+        <g clip-path="url(#kshepherdbodyClip)"><path d="M113.7,196.8 q1.1,1.6 1.6,4.1" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M87.8,199.7 q1.3,2.3 1.9,6.1" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M100.2,177.6 q1.8,1.9 2.7,4.9" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M71.1,166.3 q-0.9,3.3 -1.3,8.7" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M169.6,226.6 q2.1,2.9 3.1,7.7" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M79.3,166.1 q3.0,3.3 4.4,8.6" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M166.8,209.2 q-1.2,1.7 -1.7,4.5" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M54.2,151.6 q3.3,3.6 4.9,9.4" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M110.4,155.9 q-3.2,3.8 -4.8,9.9" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M163.1,201.8 q0.9,1.8 1.3,4.8" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M83.5,162.3 q-0.9,1.6 -1.4,4.1" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M117.4,162.1 q-0.7,3.8 -1.0,9.9" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M59.6,186.9 q0.3,3.0 0.4,8.0" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M181.5,150.9 q-1.2,2.4 -1.8,6.2" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M64.8,182.8 q1.0,2.8 1.5,7.3" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M91.8,156.1 q-1.2,2.9 -1.8,7.7" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M136.4,207.0 q0.7,2.5 1.0,6.6" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M96.5,213.2 q-1.6,1.8 -2.3,4.8" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M170.2,224.2 q-0.6,1.9 -0.9,4.9" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M163.9,180.8 q1.7,2.3 2.5,6.1" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M114.0,169.2 q0.6,2.3 1.0,6.1" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M159.5,202.5 q-1.7,3.1 -2.5,8.2" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M69.2,197.9 q-0.1,3.2 -0.2,8.5" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M54.8,153.4 q-2.4,2.6 -3.6,6.9" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/></g>
+        <!-- 胸前绒毛：毛量因犬种而异 -->
+        <path d="M104,176 Q112,190 106,198 Q114,194 120,202 Q126,194 134,198 Q128,190 136,176 Q128,184 120,180 Q112,184 104,176 Z" fill="#faf2e5" opacity=".8"/>
+        
+        <!-- 后腿：奔跑/追逐时由 dog.js 交替驱动 -->
+        <g class="leg leg-bl" data-part="hipL"><path d="M58,204 Q50,222 56,232 Q68,240 80,232 L78,206 Z" fill="#9d682f" stroke="#5c3e1d" stroke-width="2"/>
+          <ellipse cx="68" cy="233" rx="15" ry="8" fill="#a16a30" stroke="#5c3e1d" stroke-width="1.8"/></g>
+        <g class="leg leg-br" data-part="hipR"><path d="M160,206 Q158,222 164,232 Q176,240 188,232 L182,204 Z" fill="#9d682f" stroke="#5c3e1d" stroke-width="2"/>
+          <ellipse cx="176" cy="233" rx="15" ry="8" fill="#a16a30" stroke="#5c3e1d" stroke-width="1.8"/></g>
+      </g>
+    </g>
+
+    <!-- 项圈：压在身体上、头下面 -->
+    <g class="collar-g"><g transform="translate(0 -3)">
+      <path d="M78,150 Q120,168 162,150" fill="none" stroke="#d94f4f" stroke-width="11" stroke-linecap="round"/>
+      <path d="M78,147 Q120,165 162,147" fill="none" stroke="#e68d8d" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>
+      <circle cx="120" cy="170" r="9.5" fill="#f7d774" stroke="#b59c54" stroke-width="1.8"/>
+      <circle cx="117" cy="167" r="3" fill="#fff" opacity=".6"/>
+      <path d="M120,180 l-5,12 5,-3.5 5,3.5 z" fill="#f7d774" stroke="#b59c54" stroke-width="1.4" stroke-linejoin="round"/>
+    </g></g>
+
+    <g class="head-g"><g transform="translate(0 -3)">
+      <!-- 颊毛：所有犬种都画（蓬松犬种更外扩）。旧实现只有 fluff 犬种才有颊毛，
+           导致「左脸颊/右脸颊」颜色对德牧、金毛等多数犬种完全不生效。 -->
+      <g class="cheek-g" transform="translate(120 102) scale(0.86) translate(-120 -102)">
+        <path d="M72,88 Q50,82 46,100 Q43,116 70,120 Q78,108 72,88 Z" data-part="cheekL" fill="url(#kshepherdcoat)" stroke="#5c3e1d" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M168,88 Q190,82 194,100 Q197,116 170,120 Q162,108 168,88 Z" data-part="cheekR" fill="url(#kshepherdcoat)" stroke="#5c3e1d" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+      <g class="ear ear-l" data-part="earL"><path d="M56,76 C48,56 34,30 42,20 C50,12 70,36 104,58 Z" fill="url(#kshepherdear)" stroke="#61411d" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M50,60 C46,43 42,28 46,24 C56,34 72,48 88,54 Z" fill="#e2a59e" opacity=".85"/>
+          <path d="M46,56 C45,42 44,31 46,23" fill="none" stroke="#c29a70" stroke-width="2.1" opacity=".55" stroke-linecap="round"/></g><g class="ear ear-r" data-part="earR"><g transform="translate(240,0) scale(-1,1)"><path d="M56,76 C48,56 34,30 42,20 C50,12 70,36 104,58 Z" fill="url(#kshepherdear)" stroke="#61411d" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M50,60 C46,43 42,28 46,24 C56,34 72,48 88,54 Z" fill="#e2a59e" opacity=".85"/>
+          <path d="M46,56 C45,42 44,31 46,23" fill="none" stroke="#c29a70" stroke-width="2.1" opacity=".55" stroke-linecap="round"/></g></g>
+
+      <!-- 头骨：额头更圆、脸颊更窄，不再像猫 -->
+      <path d="M60.839999999999996,94 C60.839999999999996,58 87.36,38 120,38 C152.64,38 179.16,58 179.16,94 C179.16,126 152,146 120,146 C88,146 60.839999999999996,126 60.839999999999996,94 Z" data-part="head" fill="url(#kshepherdcoat)" stroke="#5c3e1d" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M60.839999999999996,94 C60.839999999999996,58 87.36,38 120,38 C152.64,38 179.16,58 179.16,94 C179.16,126 152,146 120,146 C88,146 60.839999999999996,126 60.839999999999996,94 Z" fill="url(#kshepherddepth)" opacity=".42"/>
+      <path d="M68,86 C68,60 92,43 116,42" fill="none" stroke="#d8bea3" stroke-width="2.6" opacity=".2" stroke-linecap="round"/>
+      <path d="M64,86 C64,58 88,44 120,44 C152,44 176,58 176,86 C176,104 162,112 148,104 C136,97 104,97 92,104 C78,112 64,104 64,86 Z" fill="url(#kshepherdsheen)" opacity=".16"/>
+      <g clip-path="url(#kshepherdheadClip)"><path d="M130.0,81.1 q-3.4,3.8 -5.1,9.9" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M115.8,55.4 q-0.5,1.7 -0.7,4.5" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M148.0,52.2 q-0.7,3.6 -1.1,9.6" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M131.3,71.8 q-1.7,2.3 -2.6,6.1" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M108.9,66.9 q0.4,1.7 0.7,4.5" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M90.9,98.8 q-0.9,2.4 -1.4,6.3" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M171.0,77.4 q1.1,2.4 1.7,6.3" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M156.3,80.1 q-0.6,3.1 -0.9,8.3" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M171.2,70.6 q-1.1,1.9 -1.7,5.0" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M160.0,78.9 q-0.3,3.1 -0.5,8.0" stroke="#bd9263" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M78.6,58.9 q-0.3,2.0 -0.4,5.3" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M96.4,75.0 q-1.2,2.6 -1.7,6.9" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M153.9,82.2 q1.7,3.4 2.5,9.0" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M117.8,83.0 q-0.5,3.0 -0.7,8.0" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M88.6,96.2 q-0.5,1.8 -0.7,4.7" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/><path d="M136.9,60.3 q1.0,2.1 1.5,5.4" stroke="#8e5e2a" stroke-width="1.05" opacity=".2" fill="none" stroke-linecap="round"/></g>
+      <path d="M70,78 Q88,52 120,50 Q152,52 170,78 Q158,66 120,66 Q82,66 70,78 Z" fill="#503518" opacity=".9"/>
+          <ellipse cx="98" cy="76" rx="6" ry="4.5" fill="#452e15" opacity=".85"/>
+          <ellipse cx="142" cy="76" rx="6" ry="4.5" fill="#452e15" opacity=".85"/>
+      
+
+      <!-- 真实犬类口鼻：吻部从脸下方伸出，鼻梁 + 人中 + 下颌线 -->
+      <g class="muzzle-g">
+        <path d="M84.6,104 Q79.88,124 94.04,138 Q120,150 145.96,138 Q160.12,124 155.4,104 Z"
+          data-part="muzzle" fill="url(#kshepherdbelly)" stroke="#5c3e1d" stroke-width="1.6" opacity=".97"/>
+        <path d="M98.76,110 Q120,104 141.24,110" fill="none" stroke="#c29a70" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+        <path d="M89.32,136 Q120,148 150.68,136" fill="none" stroke="#d0c5b4" stroke-width="2" opacity=".28" stroke-linecap="round"/>
+        
+        <ellipse cx="97.58" cy="125" rx="10" ry="7" fill="#faf0e2" opacity=".55"/>
+        <ellipse cx="142.42" cy="125" rx="10" ry="7" fill="#faf0e2" opacity=".55"/>
+        <path d="M120,118 L120,127" stroke="#5c3e1d" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+        <!-- v1.8.0 可开合的嘴：口腔（暗）→ 下颌（可旋转）→ 舌头 → 唇线。
+             闭嘴时下颌只是一道唇线；bark/growl/yawn/pant 时 dog.js 把它旋下来，
+             同时点亮口腔、把舌头压出来 —— 这是「叫」和「舔」在形象上最大的区别。 -->
+        <ellipse class="mouth-in" cx="120" cy="134" rx="23.6" ry="7.6"
+          fill="#4a1620" opacity="0"/>
+        <g class="jaw">
+          <path d="M95.22,131 Q120,146 144.78,131 Q120,138 95.22,131 Z"
+            fill="url(#kshepherdbelly)" stroke="#5c3e1d" stroke-width="1.5" stroke-linejoin="round"/>
+          <g class="tongue" data-part="tongue" opacity="0">
+            <path d="M109,131 Q120,152 131,131 Q120,138 109,131 Z"
+              fill="#f98ba0" stroke="#dc6a80" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M120,136 L120,147" stroke="#e2748c" stroke-width="1.3" opacity=".75"/>
+          </g>
+        </g>
+        <path d="M120,127 Q111,134 95.22,131" fill="none" stroke="#5c3e1d" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+        <path d="M120,127 Q129,134 144.78,131" fill="none" stroke="#5c3e1d" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+        <!-- 鼻子：圆三角 + 鼻孔 + 高光 -->
+        <path d="M103.48,108 Q120,101 136.52,108 Q136.52,122 120,127 Q103.48,122 103.48,108 Z"
+          data-part="nose" fill="#2f2622" stroke="#1d1714" stroke-width="1.2"/>
+        <ellipse cx="112.566" cy="112" rx="4.4" ry="2.6" fill="#fff" opacity=".42"/>
+        <ellipse cx="111.74" cy="118" rx="2.6" ry="1.8" fill="#0e0b09" opacity=".8"/>
+        <ellipse cx="128.26" cy="118" rx="2.6" ry="1.8" fill="#0e0b09" opacity=".8"/>
+        <!-- 胡须点：比胡须线更像真狗 -->
+        <g fill="#f8ecda" opacity=".55">
+          <circle cx="84.6" cy="122" r="1.5"/><circle cx="81.06" cy="129" r="1.5"/><circle cx="86.96000000000001" cy="134" r="1.5"/>
+          <circle cx="155.4" cy="122" r="1.5"/><circle cx="158.94" cy="129" r="1.5"/><circle cx="153.04" cy="134" r="1.5"/>
+        </g>
+      </g>
+
+      <g fill="none" stroke="#895b29" stroke-width="1.8" opacity=".3" stroke-linecap="round">
+      <path d="M74,104 l-9,-3 M72,110 l-11,1 M74,116 l-9,5"/>
+      <path d="M166,104 l9,-3 M168,110 l11,1 M166,116 l9,5"/>
+    </g>
+    <g fill="none" stroke="#f8ecda" stroke-width="1" opacity=".3" stroke-linecap="round">
+      <path d="M83.42,123 Q68.08000000000001,119 58.64,113"/>
+      <path d="M82.24000000000001,129 Q65.72,130 55.10000000000001,128"/>
+      <path d="M156.57999999999998,123 Q171.92,119 181.36,113"/>
+      <path d="M157.76,129 Q174.28,130 184.89999999999998,128"/>
+    </g>
+
+      <!-- 眼睛：眼窝阴影 + 虹膜渐变 + 瞳孔 + 双高光 + 上下眼睑（v1.7.0） -->
+      <g class="eye eye-l" data-part="eyeL">
+      <ellipse cx="98" cy="88" rx="12.4" ry="12.8" fill="#7d5325" opacity=".2"/>
+      <ellipse class="eyeball" cx="98" cy="88" rx="9.2" ry="10.6" fill="#3a2a1a" stroke="#6c4820" stroke-width="1" stroke-opacity=".45"/>
+      <g class="iris" data-part="irisL">
+        <ellipse cx="98" cy="88" rx="5.6" ry="7" fill="url(#kshepherdiris)" opacity=".96"/>
+        <ellipse cx="98" cy="88" rx="2.6" ry="4.6" fill="#15100d" opacity=".92"/>
+        <path d="M92.8,88 Q98,81.8 103.2,88" fill="none" stroke="#bab4af" stroke-width="1" opacity=".35"/>
+        <ellipse cx="95.6" cy="84" rx="2.5" ry="3.1" fill="#fff" opacity=".95"/>
+        <circle cx="100.6" cy="92.4" r="1.5" fill="#fff" opacity=".5"/>
+      </g>
+      <path d="M89,86 Q98,76 107,86" fill="none" stroke="#6c4820" stroke-width="2.2" opacity=".42" stroke-linecap="round"/>
+      <path d="M89.6,94 Q98,99.6 106.4,94" fill="none" stroke="#c0976b" stroke-width="1.6" opacity=".32" stroke-linecap="round"/>
+      <!-- v1.8.0 笑眼 / 闭眼：开心、被摸、睡着时整只眼睛换成一条上弯的弧。
+           比把眼球压扁更好读，也不会把高光压成一条白缝。 -->
+      <path class="eye-shut" d="M88.4,89 Q98,79.5 107.6,89" fill="none"
+        stroke="#6c4820" stroke-width="3" stroke-linecap="round" opacity="0"/>
+      <!-- 下眼睑：困/害怕时往上抬，露一点眼白 -->
+      <path class="lid-low" d="M89.4,93.5 Q98,101 106.6,93.5" fill="none"
+        stroke="#6c4820" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+    </g>
+      <g class="eye eye-r" data-part="eyeR">
+      <ellipse cx="142" cy="88" rx="12.4" ry="12.8" fill="#7d5325" opacity=".2"/>
+      <ellipse class="eyeball" cx="142" cy="88" rx="9.2" ry="10.6" fill="#3a2a1a" stroke="#6c4820" stroke-width="1" stroke-opacity=".45"/>
+      <g class="iris" data-part="irisR">
+        <ellipse cx="142" cy="88" rx="5.6" ry="7" fill="url(#kshepherdiris)" opacity=".96"/>
+        <ellipse cx="142" cy="88" rx="2.6" ry="4.6" fill="#15100d" opacity=".92"/>
+        <path d="M136.8,88 Q142,81.8 147.2,88" fill="none" stroke="#bab4af" stroke-width="1" opacity=".35"/>
+        <ellipse cx="139.6" cy="84" rx="2.5" ry="3.1" fill="#fff" opacity=".95"/>
+        <circle cx="144.6" cy="92.4" r="1.5" fill="#fff" opacity=".5"/>
+      </g>
+      <path d="M133,86 Q142,76 151,86" fill="none" stroke="#6c4820" stroke-width="2.2" opacity=".42" stroke-linecap="round"/>
+      <path d="M133.6,94 Q142,99.6 150.4,94" fill="none" stroke="#c0976b" stroke-width="1.6" opacity=".32" stroke-linecap="round"/>
+      <!-- v1.8.0 笑眼 / 闭眼：开心、被摸、睡着时整只眼睛换成一条上弯的弧。
+           比把眼球压扁更好读，也不会把高光压成一条白缝。 -->
+      <path class="eye-shut" d="M132.4,89 Q142,79.5 151.6,89" fill="none"
+        stroke="#6c4820" stroke-width="3" stroke-linecap="round" opacity="0"/>
+      <!-- 下眼睑：困/害怕时往上抬，露一点眼白 -->
+      <path class="lid-low" d="M133.4,93.5 Q142,101 150.6,93.5" fill="none"
+        stroke="#6c4820" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+    </g>
+      <!-- 眉上胡须点 + 唇角暗点：真狗脸上的这些小点，比再加几条线更像狗 -->
+      <g fill="#68451f" opacity=".42">
+        <circle cx="93" cy="63" r=".9"/><circle cx="98" cy="61" r=".9"/><circle cx="103" cy="62" r=".9"/>
+        <circle cx="137" cy="62" r=".9"/><circle cx="142" cy="61" r=".9"/><circle cx="147" cy="63" r=".9"/>
+      </g>
+      <path class="brow brow-l" data-part="browL" d="M87,69 Q98,64 109,69" fill="none" stroke="#6f4a21" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <path class="brow brow-r" data-part="browR" d="M131,69 Q142,64 153,69" fill="none" stroke="#6f4a21" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+
+      <ellipse cx="68" cy="112" rx="13" ry="7.5" fill="#f6a0ac" opacity=".55"/>
+      <ellipse cx="172" cy="112" rx="13" ry="7.5" fill="#f6a0ac" opacity=".55"/>
+    </g></g>
+
+    <!-- 前臂：旧版「手臂颜色」只作用在被身体完全挡住的远端前腿上，等于无效。
+         这里补出两截可见的前臂（压在胸腹上、被手掌盖住下半段），让左右手臂颜色真正看得见。 -->
+    <g class="arm arm-l"><path d="M79,192 C74,200 76,210 82,213 L101,213 C104,205 103,197 101,192 Z"
+      data-part="armL" fill="#8e5e2a" stroke="#5c3e1d" stroke-width="1.8" stroke-linejoin="round"/></g>
+    <g class="arm arm-r"><path d="M161,192 C166,200 164,210 158,213 L139,213 C136,205 137,197 139,192 Z"
+      data-part="armR" fill="#8c5c2a" stroke="#5c3e1d" stroke-width="1.8" stroke-linejoin="round"/></g>
+
+    <!-- 前爪：内嵌 g 承担静态高度偏移，外层留给 JS 每帧写 transform -->
+    <g class="paw paw-l"><g transform="translate(0 -1)">
+      <path d="M76,206 Q74,220 80,226 Q90,234 100,226 Q104,218 100,206 Z" data-part="pawL" fill="url(#kshepherdcoat)" stroke="#5c3e1d" stroke-width="2.2"/>
+      <path d="M76,216 Q74,222 80,226 Q90,234 100,226 Q104,220 100,214 Q90,220 76,216 Z" fill="rgba(114,76,34,0.22)"/>
+      <ellipse cx="88" cy="225" rx="12" ry="6" fill="rgba(92,62,29,0.16)"/>
+      <path d="M82,217 Q86,221 88,217 M88,217 Q92,221 96,217" fill="none" stroke="#5c3e1d" stroke-width="1.5" opacity=".5" stroke-linecap="round"/>
+      <g class="paw-pads" opacity="0">
+      <ellipse cx="88" cy="226" rx="8.5" ry="5.4" fill="#e88b9c" stroke="#5c3e1d" stroke-width="1"/>
+      <circle cx="78" cy="218" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+      <circle cx="84.6" cy="215" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+      <circle cx="91.4" cy="215" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+      <circle cx="98" cy="218" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+    </g>
+    </g></g>
+    <g class="paw paw-r"><g transform="translate(0 -1)">
+      <path d="M140,206 Q136,218 140,226 Q150,234 160,226 Q166,220 164,206 Z" data-part="pawR" fill="url(#kshepherdcoat)" stroke="#5c3e1d" stroke-width="2.2"/>
+      <path d="M140,216 Q136,222 140,226 Q150,234 160,226 Q166,220 164,214 Q150,220 140,216 Z" fill="rgba(114,76,34,0.22)"/>
+      <ellipse cx="152" cy="225" rx="12" ry="6" fill="rgba(92,62,29,0.16)"/>
+      <path d="M144,217 Q148,221 150,217 M150,217 Q154,221 158,217" fill="none" stroke="#5c3e1d" stroke-width="1.5" opacity=".5" stroke-linecap="round"/>
+      <g class="paw-pads" opacity="0">
+      <ellipse cx="152" cy="226" rx="8.5" ry="5.4" fill="#e88b9c" stroke="#5c3e1d" stroke-width="1"/>
+      <circle cx="142" cy="218" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+      <circle cx="148.6" cy="215" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+      <circle cx="155.4" cy="215" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+      <circle cx="162" cy="218" r="3.1" fill="#e88b9c" stroke="#5c3e1d" stroke-width=".8"/>
+    </g>
+    </g></g>
+
+    <!-- 动作特效层：默认全隐藏，dog.js 按当前动作切换 class -->
+    <g class="fx-dog">
+      <g class="fx-motion" stroke="#e9dbcc" stroke-width="3" stroke-linecap="round" opacity="0">
+        <path d="M18,168 L42,168"/><path d="M12,190 L38,190"/><path d="M20,212 L44,212"/>
+      </g>
+      <g class="fx-dust" fill="#d9c4a3" opacity="0">
+        <circle cx="48" cy="230" r="6"/><circle cx="34" cy="224" r="4"/><circle cx="192" cy="232" r="5"/>
+        <circle cx="206" cy="226" r="3.5"/>
+      </g>
+      <g class="fx-drops" fill="#93c6e6" opacity="0">
+        <circle cx="54" cy="112" r="3.5"/><circle cx="40" cy="126" r="2.5"/><circle cx="190" cy="108" r="3"/>
+        <circle cx="204" cy="124" r="2.4"/>
+      </g>
+      <g class="fx-scent" fill="#bca98f" opacity="0">
+        <circle cx="96" cy="148" r="2.6"/><circle cx="106" cy="156" r="1.8"/><circle cx="116" cy="150" r="2.2"/>
+        <circle cx="130" cy="157" r="1.6"/><circle cx="140" cy="149" r="2.4"/>
+      </g>
+      <g class="fx-ball" opacity="0">
+        <circle cx="206" cy="206" r="11" fill="#f07d6a" stroke="#c85b4c" stroke-width="2"/>
+        <path d="M199,201 Q206,208 213,201 M199,211 Q206,204 213,211" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>
+      </g>
+    </g>
+
+    <!-- 敲键浮标：参考猫猫敲键时键名在爪边浮出的效果，位置与显隐由 dog.js 每帧驱动 -->
+    <g class="key-pop" opacity="0" pointer-events="none">
+      <ellipse cx="0" cy="14" rx="11" ry="3" fill="#2a1c10" opacity=".12"/>
+      <rect x="-21" y="-12" width="42" height="23" rx="11.5" fill="#fffdf8" stroke="#5c3e1d" stroke-width="1.4"/>
+      <rect x="-18" y="-9" width="36" height="6" rx="3" fill="#fff" opacity=".75"/>
+      <text class="key-pop-text" x="0" y="1" text-anchor="middle" dominant-baseline="central"
+        font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#452e15">A</text>
+    </g>
+
+    <g class="zzz" opacity="0">
+      <text class="zz" x="176" y="62">z</text>
+      <text class="zz" x="188" y="44">z</text>
+      <text class="zz" x="200" y="26">Z</text>
+    </g>
+  </g>
+
+  <!-- 可点击命中区：只有这块区域接收鼠标，其余透明区域穿透到桌面 -->
+  <rect class="hit" x="32" y="4" width="176" height="236" rx="58" fill="transparent"/>
+</svg>

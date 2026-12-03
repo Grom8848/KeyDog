@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>KeyDog</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+  /* 整个窗口默认鼠标穿透，只有狗身上那块可点，才不会挡住桌面图标 */
+  #stage { position: absolute; inset: 0; pointer-events: none; }
+  /* 狗：上部，爪子压在下方键盘上 */
+  #dog { position: absolute; top: 0; left: 2%; width: 96%; height: 70%; pointer-events: none; z-index: 2; }
+  /* v1.8.1 静息快照：静息时把当前 SVG 原样栅格化成一张图贴在这里，
+     JS 帧循环停掉，窗口内容不再变化，DWM 直接复用上一帧缓存。
+     比「低帧率重绘 SVG」或「CSS 动画」都便宜一个数量级（实测 13% → 2%）。 */
+  .dog-snap { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+  /* 快照期间 SVG 是 visibility:hidden，收不到指针事件；把 #dog 本身打开，
+     整块狗区域就还能被点、被拖——不然静息时摸不到狗。 */
+  body.still #dog { pointer-events: auto; cursor: grab; }
+  body.still #dog:active { cursor: grabbing; }
+  .dog-svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .dog-svg .hit { pointer-events: auto; cursor: grab; }
+  .dog-svg .hit:active { cursor: grabbing; }
+  /* Live2D 模式：Cubism 画布负责画面，SVG 只留下命中区与键名浮标，继续复用原有交互/坐标映射 */
+  #live2d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .dog-svg { position: relative; z-index: 1; }
+  .live2d-on .dog-svg > :not(.hit):not(.key-pop):not(.fx-dog):not(.zzz) { visibility: hidden; }
+  /* 桌面键盘 + 摆件：下部 */
+  #desk { position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; pointer-events: none; z-index: 1; }
+  .kb-svg { width: 100%; height: 100%; overflow: visible; }
+  .bone-svg { position: absolute; right: 0; bottom: 3%; width: 15%; height: 34%; overflow: visible; }
+
+  /* ---- 动画骨架：每个可动部件都按自身包围盒定位旋转中心 ---- */
+  .rig, .body-g, .head-g, .paw, .arm, .leg, .ear, .eye, .brow, .muzzle-g, .tongue, .tail-g, .zzz, .jaw, .mouth-in { transform-box: fill-box; }
+  .rig { transform-origin: 50% 100%; }
+  /* v1.8.0 性能：只给「每帧都在动」的节点提升合成层。
+     之前 20 多个节点全写 will-change，等于给每个部件都建一张独立图层，
+     光是合成器开销就让空闲 CPU 下不去。 */
+  /* 只给「每帧都在动」的四个节点提升合成层；实测比全量 will-change 省一半 GPU */
+  .rig, .head-g, .body-g, .tail-g { will-change: transform; }
+  .head-g { transform-origin: 50% 94%; }
+  .body-g { transform-origin: 50% 100%; }
+  .tail-g { transform-origin: 6% 94%; }
+  .ear-l { transform-origin: 86% 96%; }
+  .ear-r { transform-origin: 14% 96%; }
+  .eye { transform-origin: 50% 50%; }
+  .paw { transform-origin: 50% 34%; }
+  .arm-l, .arm-r { transform-origin: 50% 12%; }
+  .leg-bl { transform-origin: 30% 20%; }
+  .leg-br { transform-origin: 70% 20%; }
+  .leg-fl { transform-origin: 62% 20%; }
+  .leg-fr { transform-origin: 38% 20%; }
+  .muzzle-g { transform-origin: 50% 18%; }
+  .tongue { transform-origin: 50% 0%; }
+  .brow-l, .brow-r { transform-origin: 50% 50%; }
+  /* 下颌以「唇线」为轴张开：0° 就是闭嘴，16° 是张嘴叫 */
+  .jaw { transform-origin: 50% 0%; }
+  .mouth-in { transform-origin: 50% 35%; }
+  .paw-pads { transition: opacity .16s ease; }
+
+  /* v1.8.0 省电：狗在发呆/睡觉时，键盘扫光、骨头晃动这些无限循环的 CSS 动画
+     会让合成器一直重绘整窗。空闲时直接暂停，只在「有互动」时才跑。 */
+  .idle-quiet .kb-sweep,
+  .idle-quiet .bone { animation-play-state: paused !important; }
+
+  /* ---- 真实动作特效：默认隐藏，由 dog.js 加 class 打开 ---- */
+  .fx-dog > g { transition: opacity .12s ease; }
+  .fx-dog.run .fx-motion { opacity: .75; animation: fxMotion .32s linear infinite; }
+  .fx-dog.jump .fx-dust, .fx-dog.run .fx-dust,
+  .fx-dog.shake .fx-dust { opacity: .8; animation: fxPuff .55s ease-out infinite; }
+  .fx-dog.shake .fx-drops { opacity: .85; animation: fxPuff .5s ease-out infinite; }
+  .fx-dog.sniff .fx-scent { opacity: .7; animation: fxScent 1.1s ease-out infinite; }
+  .fx-dog.dig .fx-dust { opacity: .9; animation: fxPuff .38s ease-out infinite; }
+  @keyframes fxMotion { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
+  @keyframes fxPuff { 0% { transform: translateY(0) scale(.6); opacity: .9; } 100% { transform: translateY(-12px) scale(1.2); opacity: 0; } }
+  @keyframes fxScent { 0% { transform: translateY(2px) scale(.5); opacity: .8; } 100% { transform: translateY(-10px) scale(1.1); opacity: 0; } }
+  @keyframes fxBall { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-42px,-9px) rotate(120deg); } }
+  .zzz { opacity: 0; transition: opacity .45s ease; }
+  .sleeping .zzz { opacity: 1; }
+  .zz { font: 700 11px "Comic Sans MS", "Microsoft YaHei", sans-serif; fill: #8fa7c9; }
+  .zz:nth-child(2) { font-size: 14px; }
+  .zz:nth-child(3) { font-size: 17px; }
+  .sleeping .zz { animation: floatZ 3s ease-in-out infinite; }
+  .sleeping .zz:nth-child(2) { animation-delay: .45s; }
+  .sleeping .zz:nth-child(3) { animation-delay: .9s; }
+  @keyframes floatZ {
+    0%   { opacity: 0; transform: translate(0, 6px) scale(.85); }
+    30%  { opacity: .9; }
+    100% { opacity: 0; transform: translate(10px, -16px) scale(1.05); }
+  }
+
+  /* ---- 键盘 ---- */
+  .capwrap { transition: transform .07s ease-out; }
+  .kb-key.pressed .capwrap { transform: translateY(1.9px); }
+  .kb-key.pressed .cap { fill: var(--cap-pressed, #ffd166); stroke: var(--cap-pressed-stroke, #e0a800); }
+  .kb-key.pressed .gloss { opacity: .95; }
+  .kb-sweep { animation: sweep 11s cubic-bezier(.4,0,.6,1) infinite; }
+  @keyframes sweep { 0% { transform: translateX(0); } 42%, 100% { transform: translateX(560px); } }
+  .bone { transform-box: fill-box; transform-origin: 50% 90%; animation: boneBob 4.2s ease-in-out infinite; }
+  @keyframes boneBob { 0%,100% { transform: rotate(-16deg) translateY(0); } 50% { transform: rotate(-13deg) translateY(-2.5px); } }
+
+  /* ---- 爱心特效 ---- */
+  #fx { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+  .heart { position: absolute; bottom: 46%; font-size: 14px; color: #f2657a; opacity: 0;
+    text-shadow: 0 1px 3px rgba(255,255,255,.7); animation: floatUp 1.25s ease-out forwards; }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) scale(.5) rotate(-8deg); opacity: 0; }
+    22%  { opacity: .95; }
+    100% { transform: translateY(-52px) scale(1.15) rotate(8deg); opacity: 0; }
+  }
+
+  /* ---- 气泡 ---- */
+  #bubble { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: #fff; color: #3a2a1a;
+    padding: 5px 11px; border-radius: 13px; font: 12px/1.35 "Microsoft YaHei", sans-serif; white-space: nowrap;
+    max-width: 96%; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 3px 12px rgba(0,0,0,.18); opacity: 0; transition: opacity .22s, transform .22s; pointer-events: none; z-index: 10; }
+  #bubble.show { opacity: 1; }
+  #bubble::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: #fff; border-bottom: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dog"><div id="bubble"></div><div id="fx"></div></div>
+  <div id="desk"></div>
+</div>
+<script src="dog-art.js"></script>
+<script src="audio.js"></script>
+<script src="cubism/live2dcubismcore.min.js"></script>
+<script src="cubism/cubism.bundle.js"></script>
+<script src="models.bundle.js"></script>
+<script src="live2d.js"></script>
+<script src="dog.js"></script>
+</body>
+</html>
