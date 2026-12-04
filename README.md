@@ -6,8 +6,8 @@
 
 **Windows x64**
 
-- 便携版：[`dist/KeyDog 2.5.0.exe`](dist/KeyDog%202.5.0.exe)（约 72 MB）
-- SHA-256：`7828a5522724d8031ef63c76393037748565884531815ab7205d20b806318bda`
+- 便携版：[`dist/KeyDog 2.5.0.exe`](dist/KeyDog%202.5.0.exe)（约 66 MB）
+- SHA-256：`e477ce9e00e6ac32dabe8914669468c083e9f87bded9aeef52a852920007baae`
 - 无需安装，下载后双击直接运行；设置存档在 `%APPDATA%\KeyDog`（Windows）或 `~/Library/Application Support/KeyDog`（macOS），删除该文件夹即彻底卸载。
 
 **macOS（Universal，Intel 与 Apple Silicon 通用）**

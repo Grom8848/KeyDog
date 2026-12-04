@@ -17,10 +17,18 @@
 
 | 平台 | 产物 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows x64 | `dist/KeyDog 2.5.0.exe`（便携版，双击即用） | 75,581,212 B | `7828a5522724d8031ef63c76393037748565884531815ab7205d20b806318bda` |
+| Windows x64 | `dist/KeyDog 2.5.0.exe`（便携版，双击即用） | 69,273,684 B | `e477ce9e00e6ac32dabe8914669468c083e9f87bded9aeef52a852920007baae` |
 | macOS Universal | CI artifact `KeyDog-mac`（dmg + zip） | 187 MB | `sha256:ef224deaf5f43e54e2d5a5f5a1606588c7238d3ce360290903ab79c653285451` |
 
 macOS 产物下载（GitHub 登录后）：<https://github.com/Grom8848/KeyDog/actions/runs/47265298497#artifacts>
+
+## 体积优化（v2.5.0 构建产物）
+
+- `electronLanguages: ["zh-CN","en-US"]`：Electron 自带 100+ 语言包裁剪到 2 个（win-unpacked locales 39MB → ~1.4MB）。
+- `compression: "maximum"`：portable 7z 归档改用最高压缩等级。
+- 合计：便携版 75,581,212 B → **69,273,684 B（−6.0MB，−7.9%）**。
+- 已评估但保留不动：`icudtl.dat`（10MB，ICU 运行必需）、`vk_swiftshader.dll`（5.3MB，无 GPU 机器的 WebGL 兜底，删了会白屏）、
+  models.bundle.js 的 base64 内嵌（6.1MB，改二进制文件加载要动模型加载链路，收益 ~2MB，风险不值）。
 
 ## 验证
 

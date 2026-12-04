@@ -41,6 +41,8 @@
     "asarUnpack": [
       "bin/**"
     ],
+    "compression": "maximum",
+    "electronLanguages": ["zh-CN", "en-US"],
     "win": {
       "target": [
         {
