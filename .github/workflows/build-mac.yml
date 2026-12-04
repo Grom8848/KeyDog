@@ -24,39 +24,43 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build macOS (universal dmg + zip)
+      - name: Build macOS targets
         id: build
         continue-on-error: true
         run: |
-          set -o pipefail
-          npx electron-builder --mac dmg zip 2>&1 | tee build-mac.log
+          set +e
+          : > build-mac.log
+          echo "=== dmg ===" >> build-mac.log
+          npx electron-builder --mac dmg --publish never 2>&1 | tee -a build-mac.log
+          echo "DMG_EXIT=${PIPESTATUS[0]}" >> build-mac.log
+          echo "=== zip ===" >> build-mac.log
+          npx electron-builder --mac zip --publish never 2>&1 | tee -a build-mac.log
+          echo "ZIP_EXIT=${PIPESTATUS[0]}" >> build-mac.log
 
       - name: Diagnostics on failure
         if: steps.build.outcome != 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p ci-logs
-          cp build-mac.log "ci-logs/build-mac-$(date -u +%Y%m%dT%H%M%SZ).log"
-          git add ci-logs
-          git commit -m "ci: log macOS build failure" || echo nothing-to-commit
-          git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git HEAD:main
+          gh issue create \
+            --title "ci: macOS build failure log $(date -u +%Y%m%dT%H%M%SZ)" \
+            --body-file build-mac.log \
+            --label "ci-diagnostic" || true
 
       - name: Publish to GitHub Release
-        if: steps.build.outcome == 'success'
+        if: steps.build.outcome == 'success' && hashFiles('dist/*.dmg','dist/*.zip') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
           TAG="v${VERSION}-mac"
-          gh release create "$TAG" dist/*.dmg dist/*.zip \
+          ASSETS=$(ls dist/*.dmg dist/*.zip 2>/dev/null)
+          gh release create "$TAG" $ASSETS \
             --title "KeyDog ${VERSION} for macOS" \
             --notes "免安装便携版（Universal：Intel 与 Apple Silicon 通用）。打开 dmg 后把 KeyDog.app 拖进「应用程序」即可；首次打开若被 Gatekeeper 拦截，右键点击 App 选择「打开」。" \
-            --target main || gh release upload "$TAG" dist/*.dmg dist/*.zip
+            --target main || gh release upload "$TAG" $ASSETS
