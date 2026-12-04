@@ -63,4 +63,14 @@ jobs:
           gh release create "$TAG" $ASSETS \
             --title "KeyDog ${VERSION} for macOS" \
             --notes "免安装便携版（Universal：Intel 与 Apple Silicon 通用）。打开 dmg 后把 KeyDog.app 拖进「应用程序」即可；首次打开若被 Gatekeeper 拦截，右键点击 App 选择「打开」。" \
-            --target main || gh release upload "$TAG" $ASSETS
+            --target main || gh release upload "$TAG" $ASSETS || true
+
+      - name: Upload workflow artifacts (fallback download)
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyDog-mac
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          retention-days: 90
