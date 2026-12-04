@@ -30,11 +30,27 @@ jobs:
         run: npm ci
 
       - name: Build macOS (universal dmg + zip)
-        run: npx electron-builder --mac dmg zip
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npx electron-builder --mac dmg zip 2>&1 | tee build-mac.log
+
+      - name: Diagnostics on failure
+        if: steps.build.outcome != 'success'
         env:
-          ELECTRON_RUN_AS_NODE: ''
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p ci-logs
+          cp build-mac.log "ci-logs/build-mac-$(date -u +%Y%m%dT%H%M%SZ).log"
+          git add ci-logs
+          git commit -m "ci: log macOS build failure" || echo nothing-to-commit
+          git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git HEAD:main
 
       - name: Publish to GitHub Release
+        if: steps.build.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -42,5 +58,5 @@ jobs:
           TAG="v${VERSION}-mac"
           gh release create "$TAG" dist/*.dmg dist/*.zip \
             --title "KeyDog ${VERSION} for macOS" \
-            --notes "免安装便携版（Universal：Intel 与 Apple Silicon 通用）。下载 dmg 打开后把 KeyDog.app 拖进「应用程序」即可；首次打开若被 Gatekeeper 拦截，右键点击 App 选择「打开」。" \
+            --notes "免安装便携版（Universal：Intel 与 Apple Silicon 通用）。打开 dmg 后把 KeyDog.app 拖进「应用程序」即可；首次打开若被 Gatekeeper 拦截，右键点击 App 选择「打开」。" \
             --target main || gh release upload "$TAG" dist/*.dmg dist/*.zip

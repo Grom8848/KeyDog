@@ -69,9 +69,7 @@
         }
       ],
       "icon": "assets/tray.png",
-      "category": "public.app-category.lifestyle",
-      "hardenedRuntime": true,
-      "gatekeeperAssess": false
+      "category": "public.app-category.lifestyle"
     }
   }
 }
