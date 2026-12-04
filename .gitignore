@@ -6,5 +6,7 @@ _bak/
 test-data-base/
 *.log
 dist/*
-!dist/KeyDog Setup 2.4.1.exe
+!dist/*.exe
+!dist/*.dmg
+!dist/*.zip
 .DS_Store

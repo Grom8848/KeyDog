@@ -1,0 +1,46 @@
+name: Build macOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'main.js'
+      - 'preload.js'
+      - 'renderer/**'
+      - 'shared/**'
+      - 'assets/**'
+      - 'bin/**'
+      - '.github/workflows/build-mac.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build macOS (universal dmg + zip)
+        run: npx electron-builder --mac dmg zip
+        env:
+          ELECTRON_RUN_AS_NODE: ''
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}-mac"
+          gh release create "$TAG" dist/*.dmg dist/*.zip \
+            --title "KeyDog ${VERSION} for macOS" \
+            --notes "免安装便携版（Universal：Intel 与 Apple Silicon 通用）。下载 dmg 打开后把 KeyDog.app 拖进「应用程序」即可；首次打开若被 Gatekeeper 拦截，右键点击 App 选择「打开」。" \
+            --target main || gh release upload "$TAG" dist/*.dmg dist/*.zip

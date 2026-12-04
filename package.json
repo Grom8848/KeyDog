@@ -1,6 +1,6 @@
 {
   "name": "keydog",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "KeyDog - Live2D 骨骼桌宠 + Rust 低延迟输入，18 犬种，打字跟按、鼠标跟随、多犬养成",
   "author": "KeyDog",
   "main": "main.js",
@@ -11,7 +11,9 @@
     "models": "node tools/build-models.mjs",
     "models:pack": "node tools/pack-models.mjs",
     "input:selftest": "node native/keydog-input/selftest.js",
-    "dist": "electron-builder --win",
+    "dist": "electron-builder --win --mac",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
     "dist:signed": "node tools/sign-build.js"
   },
   "dependencies": {
@@ -40,7 +42,12 @@
       "bin/**"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
       "icon": "assets/tray.png",
       "publisherName": "KeyDog",
       "legalTrademarks": "KeyDog",
@@ -50,12 +57,21 @@
       "rfc3161TimeStampServer": "http://timestamp.digicert.com",
       "verifyUpdateCodeSignature": true
     },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "perMachine": false,
-      "createDesktopShortcut": true,
-      "uninstallDisplayName": "KeyDog 桌宠"
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        },
+        {
+          "target": "zip",
+          "arch": ["universal"]
+        }
+      ],
+      "icon": "assets/tray.png",
+      "category": "public.app-category.lifestyle",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
     }
   }
 }

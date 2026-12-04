@@ -1,13 +1,22 @@
 # KeyDog
 
-Windows 桌面宠物：18 种犬种、Live2D 骨骼动画 + SVG 回退、Rust 低级键鼠钩子，打字跟按、鼠标跟随、多狗养成。v2.4.0 起完全不联网，不含自动更新模块。
+桌面宠物：18 种犬种、Live2D 骨骼动画 + SVG 回退、Rust 低级键鼠钩子，打字跟按、鼠标跟随、多狗养成。v2.4.0 起完全不联网，不含自动更新模块。v2.5.0 起改为免安装便携版，同时支持 Windows 与 macOS。
 
-## 下载
+## 下载（免安装，双击即用）
 
-- 安装包：[`dist/KeyDog Setup 2.4.1.exe`](dist/KeyDog%20Setup%202.4.1.exe)（约 79 MB，Windows x64）
-- SHA-256：`141f61b8d1a8da3f6189b98137b67b69194f69ddcca4022dbae59fcf7ab943d0`
+**Windows x64**
 
-> 安装包为自签名，首次运行可能出现 SmartScreen 提示。这是正常现象，需受信代码签名证书才能消除。
+- 便携版：[`dist/KeyDog 2.5.0.exe`](dist/KeyDog%202.5.0.exe)（约 72 MB）
+- SHA-256：`7828a5522724d8031ef63c76393037748565884531815ab7205d20b806318bda`
+- 无需安装，下载后双击直接运行；设置存档在 `%APPDATA%\KeyDog`（Windows）或 `~/Library/Application Support/KeyDog`（macOS），删除该文件夹即彻底卸载。
+
+**macOS（Universal，Intel 与 Apple Silicon 通用）**
+
+- 下载：[GitHub Releases — v2.5.0-mac](https://github.com/Grom8848/KeyDog/releases/tag/v2.5.0-mac)
+- 磁盘镜像（`.dmg`）与免安装压缩包（`.zip`）任选其一，解压后双击 `KeyDog.app` 运行。
+- 由 GitHub Actions（macos-latest runner）自动构建，源码变更推送到 main 后自动更新。
+
+> Windows 便携版为自签名，首次运行可能出现 SmartScreen 提示；macOS 未签名构建首次打开需在 Finder 中右键选择「打开」。这是正常现象，需受信代码签名证书才能消除。
 
 ## 主要功能
 
@@ -33,7 +42,9 @@ npm start           # 开发模式（需设置 ELECTRON_RUN_AS_NODE 为空）
 npm run verify              # 回归检查（168 项）
 npm run models              # 从 renderer/breed/*.svg 生成 18 犬种 Live2D 模型（可选）
 npm run models:pack         # 重新生成 renderer/models.bundle.js（可选）
-npm run dist                # 生成 dist/KeyDog Setup 2.4.1.exe
+npm run dist                # 同时构建 Windows 便携版与 macOS（dmg + zip）
+npm run dist:win            # 仅 Windows 便携版
+npm run dist:mac            # 仅 macOS（dmg + zip，可在 Windows 上交叉构建）
 ```
 
 > `npm run models` 依赖外部工具 Mochi-Maker 与 svg-raster：用环境变量 `MOCHI_MAKER_PATH` /
