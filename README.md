@@ -12,8 +12,8 @@
 
 **macOS（Universal，Intel 与 Apple Silicon 通用）**
 
-- 下载：[GitHub Releases — v2.5.0-mac](https://github.com/Grom8848/KeyDog/releases/tag/v2.5.0-mac)
-- 磁盘镜像（`.dmg`）与免安装压缩包（`.zip`）任选其一，解压后双击 `KeyDog.app` 运行。
+- 下载：[CI artifact KeyDog-mac](https://github.com/Grom8848/KeyDog/actions/runs/47265298497#artifacts)（dmg + zip，需 GitHub 登录）
+- 解压后双击 `KeyDog.app` 运行；首次打开若被 Gatekeeper 拦截，在 Finder 中右键点击 App 选择「打开」。
 - 由 GitHub Actions（macos-latest runner）自动构建，源码变更推送到 main 后自动更新。
 
 > Windows 便携版为自签名，首次运行可能出现 SmartScreen 提示；macOS 未签名构建首次打开需在 Finder 中右键选择「打开」。这是正常现象，需受信代码签名证书才能消除。

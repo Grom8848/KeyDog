@@ -18,10 +18,16 @@
 | 平台 | 产物 | 大小 | SHA-256 |
 |---|---|---|---|
 | Windows x64 | `dist/KeyDog 2.5.0.exe`（便携版，双击即用） | 75,581,212 B | `7828a5522724d8031ef63c76393037748565884531815ab7205d20b806318bda` |
-| macOS Universal | GitHub Release `v2.5.0-mac`（dmg + zip） | 见 Release | 见 Release |
+| macOS Universal | CI artifact `KeyDog-mac`（dmg + zip） | 187 MB | `sha256:ef224deaf5f43e54e2d5a5f5a1606588c7238d3ce360290903ab79c653285451` |
+
+macOS 产物下载（GitHub 登录后）：<https://github.com/Grom8848/KeyDog/actions/runs/47265298497#artifacts>
 
 ## 验证
 
 - `node verify.js` 全部通过（168 项）。
 - Windows 便携版由 electron-builder portable 目标产出，单文件自解压运行。
-- macOS 产物由 GitHub Actions（macos-latest）构建，首次运行需在 Finder 右键「打开」以绕过 Gatekeeper（未签名构建）。
+- macOS：GitHub Actions（macos-latest）run #4 构建成功（dmg + zip 均产出，artifact 已上传）。
+  首次运行曾因 `hardenedRuntime: true`（未签名构建下无效且报错）失败，移除后通过；
+  dmg/zip 拆成两步构建也避免了合并目标的冲突。
+- Release 自动发布受 GITHUB_TOKEN 默认只读权限限制；如需「推送即自动发 Release」，
+  在仓库 Settings → Actions → General → Workflow permissions 选「Read and write」即可（一次性）。
